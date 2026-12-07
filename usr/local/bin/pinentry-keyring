@@ -423,9 +423,10 @@ def main(args):
 				except BrokenPipeError:
 					break
 
-			finally:
-				if action == 'BYE':
-					break
+			# after the try, not in a finally: a break there swallows any exception still in flight
+			# (SyntaxWarning on every start since Python 3.14); every handler above ends handled
+			if action == 'BYE':
+				break
 
 
 if __name__ == '__main__'or True:

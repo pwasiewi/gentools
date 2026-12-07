@@ -74,7 +74,7 @@ if [[ -n "$DEV" ]]; then
     fi
     [[ -b "$PART" ]] || die "No partition 2 on $DEV (run build-usb first?)"
     # lsblk reads udev data, so this works without root (blkid does not)
-    UUID=$(lsblk -no UUID "$PART" | head -n1)
+    UUID=$(lsblk -no UUID "$PART" | sed -n 1p)
     [[ -n "$UUID" ]] || die "No filesystem UUID on $PART — is it formatted?"
     echo "🔑 UUID from $PART: $UUID"
 fi

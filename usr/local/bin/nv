@@ -195,7 +195,7 @@ if command -v nvidia-smi >/dev/null; then
     # card, and an unguarded nvidia-smi would print an error into the table
     gpu_row=$(nvidia-smi --query-gpu=memory.used,memory.total,temperature.gpu,utilization.gpu,power.draw \
         --format=csv,noheader 2>/dev/null | sed 's/^/GPU, /')
-    gpu_w=$(nvidia-smi --query-gpu=power.draw --format=csv,noheader,nounits 2>/dev/null | head -1)
+    gpu_w=$(nvidia-smi --query-gpu=power.draw --format=csv,noheader,nounits 2>/dev/null | sed -n 1p)
 fi
 
 # --- REAL: whole-machine wall draw -------------------------------------------

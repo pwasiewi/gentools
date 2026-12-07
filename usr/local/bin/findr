@@ -18,7 +18,7 @@ Examples:
 EOF
 }
 
-( [ "$1" = "-h" ] || [ "$1" = "--help" ] ) && help && exit 0
+case ${1:-} in -h|--help) help; exit 0 ;; esac
 
 PATTERN="*"
 ACTION="list"

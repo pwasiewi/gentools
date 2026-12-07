@@ -214,6 +214,7 @@ echo ""
 # Post-install hints
 # ---------------------------------------------------------------------------
 ROOT_FS_UUID=$(blkid -o value -s UUID "$FORMAT_DEV" 2>/dev/null || true)
+[[ -n $ROOT_FS_UUID ]] || echo "WARNING: blkid returned no UUID for $FORMAT_DEV - do not copy the UUID= lines below as they are" >&2
 echo "════════════════════════════════════════════════════════════"
 echo "  Next steps:"
 echo ""

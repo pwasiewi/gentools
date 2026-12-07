@@ -504,7 +504,7 @@ EOF
 
 fetch() {
     echo "Przeladowuje stage3 $CD_STAGEFILE"
-    cd "$CDLOC"
+    cd "$CDLOC" || exit 1
     [ ! -e "$CD_STAGEFILE" ] && wget -c "$CD_STAGETARBALL"
     umount_all
     [ ! -e "$CHROOT/home" ] && [ -n "$DEVCHROOT" ] && mount "$DEVCHROOT" "$CHROOT"
@@ -646,12 +646,12 @@ chroot_bis() {
 }
 
 chroot_mc() {
-    cd "${PROFILE}"
+    cd "${PROFILE}" || return 1
     [ -e /usr/bin/mc ] && mc || vim settings
 }
 
 profile_mc() {
-    cd "${LIVECONF}/profiles/${CD_PROFILE}"
+    cd "${LIVECONF}/profiles/${CD_PROFILE}" || return 1
     [ -e /usr/bin/mc ] && mc || vim settings
 }
 
@@ -680,7 +680,7 @@ crossfirst() {
     cp /etc/resolv.conf "${CHROOT}/etc"
     gentoolcfg
     cp /config.txz "${CHROOT}"
-    cd "${CHROOT}"
+    cd "${CHROOT}" || exit 1
     tar Jxf config.txz
     sed -i 's/^\/dev\//\#\/dev\//g' etc/fstab
     quickpkg qemu --include-config y

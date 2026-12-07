@@ -183,7 +183,7 @@ trap 'umount "$MNT_EFI" 2>/dev/null || true; rmdir "$MNT_EFI" 2>/dev/null || tru
 
 echo ""
 echo "🔧 Mounting $PART_EFI -> $MNT_EFI"
-mount "$PART_EFI" "$MNT_EFI"
+mount -t vfat "$PART_EFI" "$MNT_EFI"
 
 echo "🔧 Installing GRUB EFI (--removable, --no-nvram)..."
 grub-install \

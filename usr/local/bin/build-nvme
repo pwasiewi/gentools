@@ -177,7 +177,7 @@ trap 'umount "$MNT_EFI" 2>/dev/null || true; rmdir "$MNT_EFI" 2>/dev/null || tru
 
 echo ""
 echo "🔧 Mounting ESP $PART_ESP -> $MNT_EFI"
-mount "$PART_ESP" "$MNT_EFI"
+mount -t vfat "$PART_ESP" "$MNT_EFI"
 
 echo "🔧 Installing GRUB EFI..."
 grub-install \

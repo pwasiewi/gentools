@@ -186,6 +186,7 @@ cmd_create() {
     local luks_uuid fs_uuid mapper_uuid
     luks_uuid=$(cryptsetup luksUUID "$dev")
     fs_uuid=$(blkid -s UUID -o value "/dev/mapper/$mapper")
+    [[ -n $fs_uuid ]] || echo "WARNING: blkid returned no filesystem UUID for /dev/mapper/$mapper" >&2
 
     echo "Closing /dev/mapper/$mapper..."
     cryptsetup close "$mapper"

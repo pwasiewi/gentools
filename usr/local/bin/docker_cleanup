@@ -24,7 +24,7 @@ run_if_any() {
   shift
 
   local out
-  out="$($@ || true)"
+  out="$("$@" || true)"
 
   if [[ -n "${out}" ]]; then
     echo "${description}:"

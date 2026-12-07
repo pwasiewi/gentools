@@ -181,7 +181,7 @@ class Keyring:
 		try:
 			pw = keyring.get_password('pinentry-keyring',  params['keyinfo'])
 
-		except keyring.errors.KeyringError:
+		except keyring.errors.KeyringError as e:
 			log('error', 'ERROR Unhandled exception: ' + repr(e))
 			traceback.print_exc(file=logfiles['debug'])
 
@@ -303,7 +303,7 @@ def handle_command(action, arg, proc):
 		return [f'D {os.environ["GPG_TTY"]} {os.environ.get("GPG_TERM", "")} {os.environ["DISPLAY"]}', 'OK']
 
 	elif action == 'GETINFO' and arg == 'flavor':
-		return [f'D keyring', 'OK']
+		return ['D keyring', 'OK']
 
 	elif action == 'GETINFO' and arg == 'version':
 		if proc:

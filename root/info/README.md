@@ -1,5 +1,11 @@
 # Gentoo UEFI Secure Boot — Script Documentation
 
+> **Legacy repository — frozen since 2026-12-14.** No further updates are planned for now.
+> The scripts here have not been tested as a whole for several years, and the installation
+> path from the live CD in particular should be treated as unverified. They are kept for
+> reference; read a script before running it, and do not expect fixes or support.
+> Current image-building work lives in [rpilinuxlab](https://github.com/pwasiewi/rpilinuxlab).
+
 ### go to [README.txt](root/info/gentonubuntu.txt) for exemplary installation in virtualbox
 
 ## Status & relationship to rpilinuxlab
